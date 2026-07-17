@@ -14,7 +14,7 @@ spec:
       targetPort: 27017
 ---
 apiVersion: apps/v1 
-kind: StatefullSet 
+kind: StatefulSet
 metadata:
   name: mongo-cart
   labels:
@@ -61,7 +61,7 @@ spec:
     - metadata:
         name: mongo-data
       spec:
-        storageClassName: standard
+        storageClassName: gp2
         accessModes:
           - ReadWriteOnce
         resources:

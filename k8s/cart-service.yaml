@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: my-cart
-          image: yousef2005/cart-service:latest
+          image: 484907510239.dkr.ecr.us-east-1.amazonaws.com/cart-service:v1.15
           imagePullPolicy: Always
           ports:
             - containerPort: 3003
