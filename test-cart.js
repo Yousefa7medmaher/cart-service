@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const BASE_URL = 'http://localhost:3003/api/cart';
-const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NDJjM2MwZDQxMzRhNWUxMzEzZWQ2NSIsImVtYWlsIjoiam9vYUBnbWFpbC5jb20iLCJyb2xlIjoiY3VzdG9tZXIiLCJpYXQiOjE3NjU5ODM1NDMsImV4cCI6MTc2NjA2OTk0M30.Bwe9Ck1Oxrif-2K6toqSPWPZQBLQ3Q9t9mb5o1u3Wdk';
+const TOKEN = process.env.TEST_TOKEN || ''; // run with TEST_TOKEN=<your JWT> node test-cart.js
 const PRODUCT_ID = '693cada6a3e069fe8f1bbe9a';
 
 const headers = {
