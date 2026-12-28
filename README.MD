@@ -1,21 +1,30 @@
-# Cart Service
+<p align="center"><img src="./.github/assets/header.svg" width="100%" alt="cart-service. One cart per user. Checks stock with the product service before an item goes in."/></p>
+
+<p align="center">
+  <a href="https://github.com/Yousefa7medmaher/microservices-devops-lab"><img src="./.github/assets/nav-lab.svg" height="31" alt="DevOps lab"/></a>
+  <a href="https://github.com/Yousefa7medmaher/auth-service"><img src="./.github/assets/nav-auth.svg" height="31" alt="auth-service"/></a>
+  <a href="https://github.com/Yousefa7medmaher/product-service"><img src="./.github/assets/nav-product.svg" height="31" alt="product-service"/></a>
+  <a href="https://github.com/Yousefa7medmaher/cart-service"><img src="./.github/assets/nav-cart.svg" height="31" alt="cart-service (you are here)"/></a>
+  <a href="https://github.com/Yousefa7medmaher/order-service"><img src="./.github/assets/nav-order.svg" height="31" alt="order-service"/></a>
+  <a href="https://github.com/Yousefa7medmaher/reusable-workflows"><img src="./.github/assets/nav-workflows.svg" height="31" alt="Workflows"/></a>
+</p>
 
 A microservice for managing shopping carts in an e-commerce application. Built with Node.js, Express, and MongoDB.
 
-## Features
+## <img src="./.github/assets/icon-features.svg" width="30" align="top" alt=""/> Features
 
-- ✅ Add products to cart
-- ✅ Update product quantities
-- ✅ Remove products from cart
-- ✅ Clear entire cart
-- ✅ Stock validation before adding items
-- ✅ Automatic total calculation
-- ✅ User-specific cart management
-- ✅ Admin endpoints for viewing all carts
-- ✅ JWT authentication integration
-- ✅ Integration with Auth Service and Product Service
+- Add products to cart
+- Update product quantities
+- Remove products from cart
+- Clear entire cart
+- Stock validation before adding items
+- Automatic total calculation
+- User-specific cart management
+- Admin endpoints for viewing all carts
+- JWT authentication integration
+- Integration with Auth Service and Product Service
 
-## Tech Stack
+## <img src="./.github/assets/icon-tech.svg" width="30" align="top" alt=""/> Tech Stack
 
 - **Node.js** - Runtime environment
 - **Express.js** - Web framework
@@ -24,14 +33,14 @@ A microservice for managing shopping carts in an e-commerce application. Built w
 - **Axios** - HTTP client for service communication
 - **JWT** - Authentication
 
-## Prerequisites
+## <img src="./.github/assets/icon-docs.svg" width="30" align="top" alt=""/> Prerequisites
 
 - Node.js v18+
 - MongoDB
 - Auth Service running
 - Product Service running
 
-## Installation
+## <img src="./.github/assets/icon-install.svg" width="30" align="top" alt=""/> Installation
 
 ### 1. Clone and Install Dependencies
 
@@ -47,7 +56,7 @@ Create `.env` file:
 ```env
 PORT=3003
 MONGODB_URI=mongodb://localhost:27017/cart-service
-AUTH_SERVICE_URL=http://localhost:5000/api/auth
+AUTH_SERVICE_URL=http://localhost:5000
 PRODUCT_SERVICE_URL=http://localhost:3000/api/products
 NODE_ENV=development
 ```
@@ -62,7 +71,7 @@ npm run dev
 npm start
 ```
 
-## API Endpoints
+## <img src="./.github/assets/icon-api.svg" width="30" align="top" alt=""/> API Endpoints
 
 ### User Endpoints
 
@@ -151,7 +160,7 @@ GET /api/cart/user/:userId
 Authorization: Bearer <admin_token>
 ```
 
-## Service Integration
+## <img src="./.github/assets/icon-architecture.svg" width="30" align="top" alt=""/> Service Integration
 
 ### Authentication Flow
 
@@ -165,7 +174,7 @@ Authorization: Bearer <admin_token>
 2. Validates product exists and has sufficient stock
 3. Stores product details (name, price, image) for quick access
 
-## Data Models
+## <img src="./.github/assets/icon-database.svg" width="30" align="top" alt=""/> Data Models
 
 ### Cart Schema
 
@@ -188,7 +197,7 @@ Authorization: Bearer <admin_token>
 }
 ```
 
-## Error Handling
+## <img src="./.github/assets/icon-warning.svg" width="30" align="top" alt=""/> Error Handling
 
 | Error | Status Code | Description |
 |-------|-------------|-------------|
@@ -200,7 +209,7 @@ Authorization: Bearer <admin_token>
 | Insufficient stock | 400 | Not enough stock available |
 | Cart not found | 404 | Cart doesn't exist |
 
-## Testing
+## <img src="./.github/assets/icon-test.svg" width="30" align="top" alt=""/> Testing
 
 ### Manual Testing with cURL
 
@@ -232,7 +241,7 @@ curl -X DELETE http://localhost:3003/api/cart/clear \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-## Docker
+## <img src="./.github/assets/icon-docker.svg" width="30" align="top" alt=""/> Docker
 
 ### Dockerfile
 
@@ -273,7 +282,7 @@ cart-service:
     - microservices-net
 ```
 
-## Project Structure
+## <img src="./.github/assets/icon-structure.svg" width="30" align="top" alt=""/> Project Structure
 
 ```
 cart-service/
@@ -298,7 +307,7 @@ cart-service/
 └── README.md
 ```
 
-## Best Practices
+## <img src="./.github/assets/icon-features.svg" width="30" align="top" alt=""/> Best Practices
 
 1. **Stock Validation**: Always check product availability before adding to cart
 2. **Price Storage**: Store product price at time of adding to cart
@@ -306,7 +315,7 @@ cart-service/
 4. **Error Logging**: All errors are logged for debugging
 5. **Cart Persistence**: Carts persist across sessions using MongoDB
 
-## Common Issues
+## <img src="./.github/assets/icon-warning.svg" width="30" align="top" alt=""/> Common Issues
 
 ### Issue: "Product not found"
 - Ensure Product Service is running
@@ -323,7 +332,7 @@ cart-service/
 - Check Auth Service is running
 - Verify token hasn't expired
 
-## Health Check
+## <img src="./.github/assets/icon-test.svg" width="30" align="top" alt=""/> Health Check
 
 ```bash
 curl http://localhost:3003/health
@@ -338,7 +347,7 @@ curl http://localhost:3003/health
 }
 ```
 
-## Contributing
+## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Contributing
 
 1. Fork the repository
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
@@ -346,10 +355,10 @@ curl http://localhost:3003/health
 4. Push to branch (`git push origin feature/amazing-feature`)
 5. Open Pull Request
 
-## License
+## <img src="./.github/assets/icon-license.svg" width="30" align="top" alt=""/> License
 
 MIT
 
-## Contact
+## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Contact
 
 For issues and questions, please open an issue in the repository.
