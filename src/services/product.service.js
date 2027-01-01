@@ -1,14 +1,12 @@
 import axios from 'axios';
-import dotenv from 'dotenv';
-
-dotenv.config();
 
 export const getProductById = async (productId, token) => {
   try {
     const response = await axios.get(
-      `${process.env.PRODUCT_SERVICE_URL}/${productId}`,
+      `${process.env.PRODUCT_SERVICE_URL}/${encodeURIComponent(productId)}`,
       {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
+        timeout: 5000
       }
     );
     
@@ -24,7 +22,9 @@ export const getProductById = async (productId, token) => {
     
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || 'Product not found', { cause: error });
+    const status = error.response?.status;
+    if (status === 404 || status === 400) return null; // no such product
+    throw new Error('Product service is unavailable', { cause: error });
   }
 };
 
