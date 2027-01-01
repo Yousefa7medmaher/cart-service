@@ -1,31 +1,43 @@
 import Cart from '../models/cart.model.js';
-import {  checkProductStock } from '../services/product.service.js';
+import { checkProductStock } from '../services/product.service.js';
+
+// "2" + 1 is "21" in JavaScript, and a negative number would lower the total
+const isValidQuantity = (quantity) => Number.isInteger(quantity) && quantity >= 1;
+const badQuantity = { success: false, message: 'Quantity must be a whole number of at least 1' };
+
+const fail = (res, error) => {
+  console.error(error);
+  const status = error.message === 'Product service is unavailable' ? 503 : 500;
+  res.status(status).json({ success: false, message: status === 503 ? error.message : 'Something went wrong' });
+};
 
 export const getCart = async (req, res) => {
   try {
     const userId = req.user.id || req.user.userId;
     
-    let cart = await Cart.findOne({ userId });
-    
-    if (!cart) {
-      cart = await Cart.create({ userId, items: [] });
-    }
+    // Upsert, so two first requests at once cannot create two carts
+    const cart = await Cart.findOneAndUpdate(
+      { userId },
+      { $setOnInsert: { items: [], totalAmount: 0, totalItems: 0 } },
+      { upsert: true, returnDocument: 'after' }
+    );
     
     res.json({ success: true, cart });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    fail(res, error);
   }
 };
 
 export const addToCart = async (req, res) => {
   try {
     const userId = req.user.id || req.user.userId;
-    const { productId, quantity = 1 } = req.body;
+    const { productId, quantity = 1 } = req.body || {};
     const token = req.headers.authorization?.split(' ')[1];
 
     if (!productId) {
       return res.status(400).json({ success: false, message: 'Product ID is required' });
     }
+    if (!isValidQuantity(quantity)) return res.status(400).json(badQuantity);
 
     // Find or create cart first
     let cart = await Cart.findOne({ userId });
@@ -80,8 +92,7 @@ export const addToCart = async (req, res) => {
       cart 
     });
   } catch (error) {
-    console.error('Add to cart error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    fail(res, error);
   }
 };
 
@@ -89,15 +100,10 @@ export const updateCartItem = async (req, res) => {
   try {
     const userId = req.user.id || req.user.userId;
     const { productId } = req.params;
-    const { quantity } = req.body;
+    const { quantity } = req.body || {};
     const token = req.headers.authorization?.split(' ')[1];
 
-    if (quantity < 1) {
-      return res.status(400).json({ 
-        success: false, 
-        message: 'Quantity must be at least 1' 
-      });
-    }
+    if (!isValidQuantity(quantity)) return res.status(400).json(badQuantity);
 
     // Check stock availability
     const stockCheck = await checkProductStock(productId, quantity, token);
@@ -137,8 +143,7 @@ export const updateCartItem = async (req, res) => {
       cart 
     });
   } catch (error) {
-    console.error('Update cart error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    fail(res, error);
   }
 };
 
@@ -164,7 +169,7 @@ export const removeFromCart = async (req, res) => {
       cart 
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    fail(res, error);
   }
 };
 
@@ -187,7 +192,7 @@ export const clearCart = async (req, res) => {
       cart 
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    fail(res, error);
   }
 };
 
@@ -197,7 +202,7 @@ export const getAllCarts = async (req, res) => {
     const carts = await Cart.find();
     res.json({ success: true, count: carts.length, carts });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    fail(res, error);
   }
 };
 
@@ -213,6 +218,6 @@ export const getUserCart = async (req, res) => {
 
     res.json({ success: true, cart });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    fail(res, error);
   }
 };
